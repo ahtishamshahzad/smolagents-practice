@@ -22,8 +22,6 @@ Ollama must be running (`ollama serve` or the Ollama app) before any exercise.
 
 ```
 smolagents-practice/
-├── first_agent.py            # very first agent (sum 1..100)
-├── tool_agent.py             # first agent with a custom tool
 ├── exercises/
 │   ├── common.py             # shared model setup + trace printer
 │   ├── 01_basic_agent.py     # Ex 1
