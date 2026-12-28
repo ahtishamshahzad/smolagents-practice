@@ -16,6 +16,8 @@ uv sync
 
 Ollama must be running (`ollama serve` or the Ollama app) before any exercise.
 
+> New to agents? Read **[CONCEPTS.md](CONCEPTS.md)**: every tool, library and setting used here, what it is and why we use it.
+
 ## Project structure
 
 ```
@@ -30,7 +32,8 @@ smolagents-practice/
 │   ├── 04_system_prompt.py   # Ex 5
 │   └── 05_invoice_agent.py   # Ex 8 (final project)
 ├── pyproject.toml / uv.lock  # dependencies (managed by uv)
-└── README.md
+├── README.md
+└── CONCEPTS.md               # what every piece is and why we use it
 ```
 
 ## Roadmap → files
