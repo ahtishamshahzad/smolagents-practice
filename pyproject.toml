@@ -1,0 +1,9 @@
+[project]
+name = "smolagents-practice"
+version = "0.1.0"
+requires-python = ">=3.14"
+dependencies = [
+    "aiohttp>=3.10",
+    "litellm>=1.72.6",
+    "smolagents>=1.26.2",
+]
