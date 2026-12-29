@@ -48,6 +48,10 @@ in a loop until a task is solved. A plain chatbot can only *talk*.
 - **Why:** Anyone who runs `uv sync` gets the *identical* environment, with no
   "works on my machine" problems. Commit it to git.
 
+### pytest
+- **What:** The standard Python test runner. A dev dependency, so only needed for development.
+- **Why:** It checks the tools and the invoice example without an LLM. Run `uv run pytest`.
+
 ### .python-version
 - **What:** A file that pins the Python version for the project.
 - **Why:** uv uses it to pick (or download) the right Python.
@@ -85,8 +89,9 @@ in a loop until a task is solved. A plain chatbot can only *talk*.
 ### litellm (library)
 - **What:** A library that talks to 100+ LLM providers (OpenAI, Anthropic,
   Gemini, Ollama, and more) through **one** interface.
-- **Why:** Switching providers only means changing the `model_id` string.
-  The code stays the same.
+- **Why:** Switching providers only means changing the `model_id` string
+  (plus that provider's API key, e.g. `OPENAI_API_KEY`). The code stays the same:
+  `get_model()` adds the Ollama-only settings (`api_base`, `num_ctx`) just for Ollama models.
 
 ### aiohttp (library)
 - **What:** An async HTTP library that litellm uses to make network calls.
@@ -256,6 +261,7 @@ This repeats until the code calls `final_answer(...)` or `max_steps` is reached.
 | `exercises/03_multiple_tools.py` | Currency/discount/tax tools | Loop, errors, multi-step |
 | `exercises/04_system_prompt.py` | Same question, with/without rules | System prompt |
 | `exercises/05_invoice_agent.py` | Full invoice assistant | Complete agent |
+| `tests/` | Tool, model-setup and invoice tests | Testing without the LLM |
 
 ---
 
