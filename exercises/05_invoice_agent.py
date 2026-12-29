@@ -52,7 +52,10 @@ def _tax(subtotal: float, tax_percentage: float) -> float:
 def _final(subtotal: float, tax: float, discount: float) -> float:
     if discount < 0:
         raise ValueError("discount must not be negative.")
-    return round(subtotal + tax - discount, 2)
+    final = round(subtotal + tax - discount, 2)
+    if final < 0:
+        raise ValueError(f"discount {discount} is more than subtotal + tax ({subtotal + tax:.2f}).")
+    return final
 
 
 # ---------------------------------------------------------------------
@@ -152,27 +155,33 @@ def generate_invoice_summary(customer_name: str, items: list, tax_percentage: fl
 
 # ---------------------------------------------------------------------
 # Instructions: the exact workflow, with an example the LLM can copy.
+# The example needs the <code> tags (smolagents only runs code inside them)
+# and "\\n" (a plain "\n" here would put a real line break inside the quotes).
 # ---------------------------------------------------------------------
 INSTRUCTIONS = """
 You are an Invoice Assistant. Currency is PKR. Use 16% tax if no rate is given, and discount 0 if none is given.
+If the customer says "no tax", use tax_percentage=0.
 Never do the math yourself and never define your own functions: only call the provided tools.
 List each item exactly once, exactly as the customer described it.
 Solve the whole task in ONE code block, following this example:
 
+<code>
 items = [
     {"name": "Pen", "quantity": 10, "unit_price": 50},
     {"name": "Notebook", "quantity": 2, "unit_price": 300},
 ]
+tax_percentage = 16  # 0 if the customer says "no tax"
 subtotal = calculate_subtotal(items=items)
-tax = calculate_tax(subtotal=subtotal, tax_percentage=16)
+tax = calculate_tax(subtotal=subtotal, tax_percentage=tax_percentage)
 final = calculate_final_amount(subtotal=subtotal, tax=tax, discount=0)
-summary = generate_invoice_summary(customer_name="Example Shop", items=items, tax_percentage=16, discount=0)
+summary = generate_invoice_summary(customer_name="Example Shop", items=items, tax_percentage=tax_percentage, discount=0)
 explanation = (
     f"Explanation: The subtotal is the sum of quantity x unit price for each item = PKR {subtotal:,.2f}. "
-    f"Tax is 16% of the subtotal = PKR {tax:,.2f}. "
+    f"Tax is {tax_percentage}% of the subtotal = PKR {tax:,.2f}. "
     f"Final amount = subtotal + tax - discount = PKR {final:,.2f}."
 )
-final_answer(summary + "\n\n" + explanation)
+final_answer(summary + "\\n\\n" + explanation)
+</code>
 """
 
 SAMPLE_INVOICE = (

@@ -19,17 +19,27 @@ def get_model() -> LiteLLMModel:
     LiteLLMModel talks to many providers through one interface.
     The "ollama_chat/" prefix tells litellm to call a local Ollama server.
     """
+    # Which model to use: env var if set, otherwise the small local qwen.
+    model_id = os.getenv("MODEL_ID", "ollama_chat/qwen2.5:3b")
+
+    # These settings only make sense for Ollama. A cloud model must not get
+    # them, or its requests would be sent to the local Ollama server.
+    ollama_settings = {}
+    if model_id.startswith("ollama"):
+        ollama_settings = {
+            # Where Ollama listens (default Ollama port).
+            "api_base": os.getenv("OLLAMA_API_BASE", "http://localhost:11434"),
+            # Context window size. Agents send long prompts (system prompt +
+            # tool descriptions + history), so 2048 (Ollama's default) is too small.
+            "num_ctx": 8192,
+        }
+
     return LiteLLMModel(
-        # Which model to use: env var if set, otherwise the small local qwen.
-        model_id=os.getenv("MODEL_ID", "ollama_chat/qwen2.5:3b"),
-        # Where Ollama listens (default Ollama port).
-        api_base=os.getenv("OLLAMA_API_BASE", "http://localhost:11434"),
-        # Context window size. Agents send long prompts (system prompt +
-        # tool descriptions + history), so 2048 (Ollama's default) is too small.
-        num_ctx=8192,
+        model_id=model_id,
         # 0 = always pick the most likely token -> same answer every run.
         # Small models are much more reliable for math/tool use this way.
         temperature=0,
+        **ollama_settings,
     )
 
 

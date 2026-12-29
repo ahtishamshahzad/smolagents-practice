@@ -7,3 +7,12 @@ dependencies = [
     "litellm>=1.72.6",
     "smolagents>=1.26.2",
 ]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["exercises"]

@@ -29,6 +29,7 @@ smolagents-practice/
 │   ├── 03_multiple_tools.py  # Ex 4, 6, 7
 │   ├── 04_system_prompt.py   # Ex 5
 │   └── 05_invoice_agent.py   # Ex 8 (final project)
+├── tests/                    # pytest tests, no LLM needed
 ├── pyproject.toml / uv.lock  # dependencies (managed by uv)
 ├── README.md
 └── CONCEPTS.md               # what every piece is and why we use it
@@ -62,6 +63,12 @@ Try a bigger model without editing code:
 
 ```bash
 MODEL_ID=ollama_chat/qwen2.5:7b uv run exercises/05_invoice_agent.py
+```
+
+## Test
+
+```bash
+uv run pytest    # does not need Ollama
 ```
 
 ## Final project: Invoice Assistant
